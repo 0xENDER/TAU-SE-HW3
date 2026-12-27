@@ -118,8 +118,13 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double r = .0;
+		double prod = 1.0;
+		for (int i = 0; i < this.co.length; i++) {
+			r += this.co[i] * prod; // a_i \cdot x^i
+			prod *= x; // ...looks good enough. An overflow stems from bad user input
+		}
+		return r;
 	}
 
 	/*
