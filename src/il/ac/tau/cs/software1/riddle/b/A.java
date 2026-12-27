@@ -13,15 +13,15 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		/* complete */
+		B tmp = new B(b, "O.O"); // Invokes `methodC`!
 	}
 
 	public void printA2() {
-		/* complete */ 
+		B.foo(this.b); // Invokes `methodD`
 	}
 
 	public static void printA3(A a) {
-		/* complete */
+		a.b.methodB(new B("Hellur", ".", "."));
 	}
 	
 }
