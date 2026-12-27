@@ -77,7 +77,9 @@ public class Polynomial {
 		}
 		// Set the new coefficient
 		this.co[n] = c;
-		// ... you could also shrink the array to berid of trailing zeros, but who cares?
+		// ... you could also shrink the array to berid of trailing zeros
+		// (which would allow for a more efficent getDegree() impl.)
+		// but who cares?
 	}
 
 	/*
@@ -86,8 +88,17 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		final boolean isLarger = this.co.length >= polynomial.co.length;
+		final double[] l = (isLarger) ? this.co : polynomial.co,
+			s = (isLarger) ? polynomial.co : this.co;
+		double[] sum = new double[l.length];
+		for (int i = 0; i < s.length; i++) {
+			sum[i] = l[i] + s[i];
+		}
+		for (int i = s.length; i < l.length; i++) {
+			sum[i] = l[i];
+		}
+		return new Polynomial(sum);
 	}
 
 	/*
@@ -96,8 +107,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] prod = new double[this.co.length];
+		for (int i = 0; i < prod.length; i++) {
+			prod[i] = this.co[i] * a;
+		}
+		return new Polynomial(prod);
 	}
 
 	/*
