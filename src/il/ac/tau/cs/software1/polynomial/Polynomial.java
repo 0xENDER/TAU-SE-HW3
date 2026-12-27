@@ -155,7 +155,9 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial firstD = getFirstDerivation(),
+			secondD = firstD.getFirstDerivation();
+		return firstD.computePolynomial(x) == 0.0 &&
+			secondD.computePolynomial(x) != 0.0;
 	}
 }
