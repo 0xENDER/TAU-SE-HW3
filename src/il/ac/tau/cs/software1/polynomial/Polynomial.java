@@ -135,8 +135,18 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.co.length == 1) {
+			return new Polynomial();
+		}
+
+		double[] d = new double[this.co.length - 1];
+		for (int i = 1; i < this.co.length; i++) {
+			d[i - 1] = i * this.co[i];
+		}
+
+		// Could use some cleanup work here too...
+		// but 5 points aren't even worth it.
+		return new Polynomial(d);
 	}
 
 	/*
