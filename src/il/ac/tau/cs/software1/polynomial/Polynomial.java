@@ -63,7 +63,21 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n >= this.co.length) {
+			if (c == 0.0) {
+				return;
+			}
+			// Allocate and copy old coefficients
+			double[] newCoefficients = new double[n + 1];
+			for (int i = 0; i < this.co.length; i++) {
+				newCoefficients[i] = this.co[i];
+			}
+			// Replace old internal data
+			this.co = newCoefficients;
+		}
+		// Set the new coefficient
+		this.co[n] = c;
+		// ... you could also shrink the array to berid of trailing zeros, but who cares?
 	}
 
 	/*
